@@ -1,7 +1,8 @@
 from python_rate_limit.time import default_now_ms
+
 from .limiter import Limiter
-from .token_bucket import TokenBucketLimiter
 from .sliding_window_log import SlidingWindowLogLimiter
+from .token_bucket import TokenBucketLimiter
 
 
 class LimiterFactory:

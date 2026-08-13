@@ -1,4 +1,3 @@
-from python_rate_limit import factory
 from python_rate_limit.factory import LimiterFactory
 from python_rate_limit.limiter import Limiter
 from python_rate_limit.result import RateLimitResult

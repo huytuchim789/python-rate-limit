@@ -1,4 +1,3 @@
-import pytest
 
 from python_rate_limit.token_bucket import TokenBucketLimiter
 

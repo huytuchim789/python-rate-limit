@@ -1,4 +1,3 @@
-import pytest
 
 from python_rate_limit.rate_limiter import RateLimiter
 
