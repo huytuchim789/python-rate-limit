@@ -2,7 +2,6 @@ from collections import deque
 
 from python_rate_limit.result import RateLimitResult
 from python_rate_limit.time import default_now_ms
-from python_rate_limit.token_bucket import TokenBucket
 
 from .limiter import Limiter
 
@@ -35,7 +34,11 @@ class SlidingWindowLogLimiter(Limiter):
             retry_after_ms = (oldest + self.window_ms) - now
             return RateLimitResult(False, 0, retry_after_ms)
 
-    def _get_or_create_log(self, key: str) -> TokenBucket:
+    def _get_or_create_log(self, key: str) -> RequestLog:
         if key not in self.logs:
             self.logs[key] = RequestLog()
         return self.logs[key]
+
+    def update_config(self, algo_config: dict) -> None:
+        self.max_requests = algo_config["maxRequests"]
+        self.window_ms = algo_config["windowMs"]

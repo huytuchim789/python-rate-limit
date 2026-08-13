@@ -1,5 +1,6 @@
 from collections.abc import Callable
 from math import ceil
+from threading import Lock
 from python_rate_limit.time import default_now_ms
 
 from .limiter import Limiter
@@ -10,6 +11,7 @@ class TokenBucket:
     def __init__(self, initial_tokens: float, time_ms: int) -> None:
         self.tokens = initial_tokens
         self.last_refill_time = time_ms
+        self.lock = Lock()
 
 
 class TokenBucketLimiter(Limiter):
@@ -48,3 +50,9 @@ class TokenBucketLimiter(Limiter):
         if key not in self.buckets:
             self.buckets[key] = TokenBucket(self.capacity, self._now_ms())
         return self.buckets[key]
+
+    def update_config(self, algo_config: dict) -> None:
+        self.capacity = algo_config["capacity"]
+        self.refill_rate_per_second = algo_config["refillRatePerSecond"]
+        for bucket in self.buckets.values():
+            bucket.tokens = min(bucket.tokens, self.capacity)
